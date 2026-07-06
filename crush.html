@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💕 Crush · romantic journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd9e6 0%, #fbc4d5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            background: rgba(255, 240, 245, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 30px 28px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 45px rgba(180, 60, 100, 0.25);
+            border: 1px solid rgba(255, 220, 230, 0.6);
+            transition: all 0.3s ease;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadePop 0.4s ease;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h2,
+        h3 {
+            color: #7a2e4a;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 10px rgba(255, 150, 180, 0.3);
+        }
+
+        .romantic-bg {
+            background: radial-gradient(circle at 20% 30%, #ffe2ed, #fccfdf);
+            padding: 20px 15px;
+            border-radius: 60px;
+            width: 100%;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid #f8a5b8;
+            border-radius: 60px;
+            padding: 14px 22px;
+            width: 85%;
+            font-size: 1.1rem;
+            color: #3d1f2b;
+            outline: none;
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        input:focus {
+            border-color: #cf6f8a;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 0 4px rgba(207, 111, 138, 0.2);
+        }
+
+        .btn {
+            background: #d47b97;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 36px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(180, 70, 110, 0.3);
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            user-select: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            background: #c06a86;
+            box-shadow: 0 12px 24px rgba(180, 60, 100, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .verify-box {
+            background: rgba(255, 225, 235, 0.6);
+            border-radius: 80px;
+            padding: 12px 25px;
+            font-weight: 600;
+            color: #632b40;
+            border: 1px solid #fbc1d2;
+            backdrop-filter: blur(2px);
+            width: fit-content;
+            margin: 5px auto;
+        }
+
+        .love-message {
+            background: rgba(255, 240, 245, 0.5);
+            padding: 20px 18px;
+            border-radius: 40px;
+            border-left: 6px solid #f58aa8;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #3d1f2b;
+            backdrop-filter: blur(2px);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px 0;
+            position: relative;
+            min-height: 80px;
+            width: 100%;
+        }
+
+        .btn-no {
+            background: #b0b0b0;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-no:hover {
+            background: #a0a0a0;
+        }
+
+        .btn-yes {
+            background: #e6739a;
+        }
+        .btn-yes:hover {
+            background: #d45f86;
+        }
+
+        .btn-think {
+            background: #b28b9b;
+        }
+        .btn-think:hover {
+            background: #9f7888;
+        }
+
+        .celebration {
+            font-size: 3.4rem;
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #5f3a47;
+            opacity: 0.9;
+        }
+
+        .big-emoji {
+            font-size: 3rem;
+        }
+
+        .quote-box {
+            background: rgba(255, 220, 230, 0.3);
+            border-radius: 60px;
+            padding: 10px 18px;
+        }
+
+        #noBtn {
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            will-change: transform;
+            position: relative;
+            z-index: 2;
+        }
+
+        #page3 .button-group {
+            align-items: center;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px 16px;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+            .button-group {
+                gap: 12px;
+            }
+        }
+
+        .verify-box.verifying {
+            animation: pulse 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        #quoteSection {
+            width: 100%;
+            transition: opacity 0.4s ease;
+        }
+
+        .status-msg {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* share button on page4 */
+        .share-btn {
+            background: #6a8caf;
+            margin-top: 10px;
+        }
+        .share-btn:hover {
+            background: #5a7a9a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="appContainer">
+
+        <!-- ===== PAGE 1: verification ===== -->
+        <div id="page1" class="page active">
+            <div class="romantic-bg">
+                <span style="font-size: 2.8rem;">💖✨</span>
+                <h2 style="margin: 6px 0;">type the secret name</h2>
+            </div>
+
+            <input type="text" id="nameInput" placeholder="example" autocomplete="off" />
+
+            <button class="btn" id="verifyNameBtn">verify name 💕</button>
+
+            <div id="nameVerifyMsg" class="verify-box status-msg" style="display: none;">🌸 verifying crush...</div>
+
+            <!-- quote section (hidden until name verified) -->
+            <div id="quoteSection" style="display: none; width: 100%;">
+                <div style="margin-top: 15px; border-top: 2px dashed #f5a2b9; width: 60%;"></div>
+                <div class="romantic-bg" style="margin: 15px 0 5px;">
+                    <span style="font-size: 2rem;">💌</span>
+                    <h3>now the love quote</h3>
+                </div>
+                <input type="text" id="quoteInput" placeholder="ASK TRUST FOR QUOTE" autocomplete="off" />
+                <button class="btn" id="verifyQuoteBtn" style="margin-top: 10px;">verify quote ✨</button>
+                <div id="quoteVerifyMsg" class="verify-box status-msg" style="display: none;">💫 verifying quote...</div>
+            </div>
+
+            <!-- final banner -->
+            <div id="crushVerifiedBanner" class="verify-box" style="display: none; background: #f7c0d0; font-size: 1.2rem; padding: 14px 28px;">
+                ✅ BIBIOLA
+                crush confirmed 💘
+            </div>
+        </div>
+
+        <!-- ===== PAGE 2: love message ===== -->
+        <div id="page2" class="page">
+            <div class="romantic-bg" style="width: 100%;">
+                <span style="font-size: 2.2rem;">💗</span>
+                <h2>a message for you</h2>
+            </div>
+            <div id="loveMessageDisplay" class="love-message">
+                I love u
+            </div>
+            <button class="btn" id="reallyLikeBtn" style="background: #e6739a; padding: 16px 48px; font-size: 1.3rem;">
+                I REALLY LIKE YOU <br /><span style="font-size: 1.8rem;">👆 please click me</span>
+            </button>
+        </div>
+
+        <!-- ===== PAGE 3: question + 3 buttons ===== -->
+        <div id="page3" class="page">
+            <div style="background: rgba(255, 215, 225, 0.4); border-radius: 60px; padding: 18px 12px; width: 100%;">
+                <span style="font-size: 2.2rem;">💕</span>
+                <p style="font-size: 1.2rem; font-weight: 600; color: #572b3d; line-height: 1.5; max-width: 90%; margin: 10px auto;">
+                    Can we be more than friends? can we take this thing I hope we have to a better level cos I just don't want to play with what I feel right now and what I've always felt since I met you 💕
+                </p>
+            </div>
+
+            <div class="button-group" id="page3ButtonGroup">
+                <button class="btn btn-yes" id="yesBtn">Yes I would love to 😍</button>
+                <button class="btn btn-think" id="thinkBtn">I would love to but I want to think on it 🤔</button>
+                <button class="btn btn-no" id="noBtn">no😢</button>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 4: celebration / yes ===== -->
+        <div id="page4" class="page">
+            <div class="celebration">🎊🎉💖✨🎊</div>
+            <div style="font-size: 2.8rem; line-height: 1.3;">💕🥳💕</div>
+            <div class="love-message" style="background: rgba(255, 235, 240, 0.7);">
+                Thank you for choosing me I promise to hold this and cherish it as long as time permits. 💞
+            </div>
+            <!-- NEW: Share Answer button -->
+            <button class="btn share-btn" id="shareBtn">Share Answer 💕</button>
+            <div style="font-size: 3.5rem; letter-spacing: 8px;">💗💖💗</div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 2.5rem;">
+                <span>🌸</span><span>🌺</span><span>🌷</span><span>🌹</span><span>💐</span>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 5: think on it ===== -->
+        <div id="page5" class="page">
+            <div style="background: #fad3df; border-radius: 80px; padding: 20px; width: 100%;">
+                <span style="font-size: 2.5rem;">💭✨</span>
+                <div class="love-message" style="background: rgba(255, 240, 245, 0.6);">
+                    Thank you for choosing to think over it. I want the best for you and I hope you make the right decision. 💕
+                </div>
+                <div style="font-size: 2.8rem; margin: 10px 0;">🌷🌹🌸</div>
+                <div style="display: flex; gap: 12px; justify-content: center; font-size: 2.2rem;">
+                    <span>💗</span><span>💖</span><span>💘</span><span>💝</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- CONFIG ----------
+            const SECRET_NAME = "Bibiola";
+            const SECRET_QUOTE = "One love two people";
+
+            // Fixed: multi‑line love letter using template literal (backticks)
+            const LOVE_MESSAGE = `💕 A Love Letter for Bibiola
+
+My Dearest Bibiola,
+
+From the moment our worlds intertwined, you've painted my days with colors I never knew existed. Your laughter is my favorite melody, your smile my brightest sunrise. With you, I've discovered that love isn't just a feeling — it's a home I never want to leave.
+
+Every conversation deepens my admiration for your beautiful mind and gentle spirit. You inspire me to be better, dream bigger, and love more fearlessly. One love, two people—that's our story, and I want to write every chapter with you.
+
+You are magic, you are art, you are everything.
+
+With all my heart,
+Your crush 💕 💫`;
+
+            // ---------- DOM refs ----------
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const page4 = document.getElementById('page4');
+            const page5 = document.getElementById('page5');
+
+            const nameInput = document.getElementById('nameInput');
+            const verifyNameBtn = document.getElementById('verifyNameBtn');
+            const nameVerifyMsg = document.getElementById('nameVerifyMsg');
+
+            const quoteSection = document.getElementById('quoteSection');
+            const quoteInput = document.getElementById('quoteInput');
+            const verifyQuoteBtn = document.getElementById('verifyQuoteBtn');
+            const quoteVerifyMsg = document.getElementById('quoteVerifyMsg');
+            const crushVerifiedBanner = document.getElementById('crushVerifiedBanner');
+
+            const loveMessageDisplay = document.getElementById('loveMessageDisplay');
+            const reallyLikeBtn = document.getElementById('reallyLikeBtn');
+
+            const yesBtn = document.getElementById('yesBtn');
+            const thinkBtn = document.getElementById('thinkBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            // NEW: share button
+            const shareBtn = document.getElementById('shareBtn');
+
+            // ---------- state ----------
+            let nameVerified = false;
+            let quoteVerified = false;
+            let verifyTimer = null;
+
+            // ---------- helpers ----------
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const target = document.getElementById(pageId);
+                if (target) target.classList.add('active');
+            }
+
+            function clearVerifyMsg(element) {
+                if (verifyTimer) {
+                    clearTimeout(verifyTimer);
+                    verifyTimer = null;
+                }
+                element.classList.remove('verifying');
+                element.style.display = 'none';
+                element.textContent = '';
+            }
+
+            function showVerifyMsg(element, text, duration, callback) {
+                clearVerifyMsg(element);
+                element.textContent = text;
+                element.style.display = 'inline-block';
+                element.classList.add('verifying');
+
+                let dots = 0;
+                const interval = setInterval(() => {
+                    dots = (dots + 1) % 4;
+                    element.textContent = text + '.'.repeat(dots);
+                }, 350);
+
+                verifyTimer = setTimeout(() => {
+                    clearInterval(interval);
+                    element.classList.remove('verifying');
+                    element.style.display = 'none';
+                    verifyTimer = null;
+                    if (callback) callback();
+                }, duration || 3000);
+            }
+
+            function showErrorMsg(element, text) {
+                clearVerifyMsg(element);
+                element.textContent = text;
+                element.style.display = 'inline-block';
+                element.classList.remove('verifying');
+                verifyTimer = setTimeout(() => {
+                    element.style.display = 'none';
+                    verifyTimer = null;
+                }, 2000);
+            }
+
+            function resetNoButton() {
+                noBtn.style.transform = 'translate(0px, 0px)';
+                noBtn.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.2)';
+            }
+
+            function moveNoButton() {
+                if (!page3.classList.contains('active')) return;
+                const containerRect = document.getElementById('appContainer').getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const padding = 20;
+                const maxX = containerRect.width - btnRect.width - padding * 2;
+                const maxY = containerRect.height - btnRect.height - padding * 2;
+
+                if (maxX <= 0 || maxY <= 0) {
+                    const nudge = 30;
+                    const dx = (Math.random() - 0.5) * nudge * 2;
+                    const dy = (Math.random() - 0.5) * nudge * 2;
+                    noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+                    return;
+                }
+
+                const targetX = padding + Math.random() * maxX;
+                const targetY = padding + Math.random() * maxY;
+                const currentX = btnRect.left - containerRect.left;
+                const currentY = btnRect.top - containerRect.top;
+                const dx = targetX - currentX;
+                const dy = targetY - currentY;
+                noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+            }
+
+            // ---------- NAME verification ----------
+            verifyNameBtn.addEventListener('click', function() {
+                clearVerifyMsg(nameVerifyMsg);
+                const name = nameInput.value.trim();
+
+                if (!name) {
+                    showErrorMsg(nameVerifyMsg, '💢 please enter a name');
+                    return;
+                }
+
+                if (name.toLowerCase() === SECRET_NAME.toLowerCase()) {
+                    showVerifyMsg(nameVerifyMsg, '🌸 verifying crush', 3000, () => {
+                        nameVerified = true;
+                        quoteSection.style.display = 'block';
+                        crushVerifiedBanner.style.display = 'none';
+                        setTimeout(() => quoteInput.focus(), 200);
+                    });
+                } else {
+                    showErrorMsg(nameVerifyMsg, '❌ hmm… not that name');
+                }
+            });
+
+            nameInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyNameBtn.click();
+                }
+            });
+
+            // ---------- QUOTE verification ----------
+            verifyQuoteBtn.addEventListener('click', function() {
+                if (!nameVerified) {
+                    showErrorMsg(quoteVerifyMsg, '💕 first verify the name!');
+                    return;
+                }
+
+                clearVerifyMsg(quoteVerifyMsg);
+                const quote = quoteInput.value.trim();
+
+                if (!quote) {
+                    showErrorMsg(quoteVerifyMsg, '💢 please type the quote');
+                    return;
+                }
+
+                if (quote.toLowerCase() === SECRET_QUOTE.toLowerCase()) {
+                    showVerifyMsg(quoteVerifyMsg, '💫 verifying quote', 3000, () => {
+                        quoteVerified = true;
+                        crushVerifiedBanner.style.display = 'inline-block';
+                        setTimeout(() => {
+                            loveMessageDisplay.textContent = LOVE_MESSAGE;
+                            showPage('page2');
+                        }, 2000);
+                    });
+                } else {
+                    showErrorMsg(quoteVerifyMsg, '❌ not the right quote…');
+                }
+            });
+
+            quoteInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyQuoteBtn.click();
+                }
+            });
+
+            // ---------- REALLY LIKE button ----------
+            reallyLikeBtn.addEventListener('click', function() {
+                resetNoButton();
+                showPage('page3');
+            });
+
+            // ---------- YES button ----------
+            yesBtn.addEventListener('click', function() {
+                showPage('page4');
+            });
+
+            // ---------- THINK button ----------
+            thinkBtn.addEventListener('click', function() {
+                showPage('page5');
+            });
+
+            // ---------- NO button: jump away! ----------
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            // ---------- SHARE button ----------
+            shareBtn.addEventListener('click', function() {
+                // Open the Google share link in a new tab
+                window.open('https://scanned.page/pAoy2u', '_blank');
+            });
+
+            // ---------- reset no-btn when page3 becomes active ----------
+            const pageObserver = new MutationObserver(() => {
+                if (page3.classList.contains('active')) {
+                    resetNoButton();
+                }
+            });
+            pageObserver.observe(page3, { attributes: true, attributeFilter: ['class'] });
+
+            // handle resize for no-btn
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (page3.classList.contains('active')) {
+                        const transform = noBtn.style.transform;
+                        if (transform && transform !== 'translate(0px, 0px)') {
+                            moveNoButton();
+                        }
+                    }
+                }, 300);
+            });
+
+            console.log('💕 crush.html ready — share button added.');
+        })();
+    </script>
+</body>
+</html>
